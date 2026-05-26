@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Personalised Skin Analysis - Facial Harmony Skin & Dental | Box Hill</title>
+<meta name="description" content="Take our 2-minute skin assessment and get a personalised skin plan from Shona Kim, Korean skin specialist in Box Hill, Melbourne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #C5963A;
+  --gold-light: #d4ab5a;
+  --gold-glow: rgba(197, 150, 58, 0.15);
+  --dark: #3d404f;
+  --bg: #f7f8fa;
+  --text: #111111;
+  --white: #ffffff;
+  --card-shadow: 0 2px 16px rgba(61, 64, 79, 0.08);
+  --card-shadow-hover: 0 4px 24px rgba(197, 150, 58, 0.18);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Jost', sans-serif;
+}
+
+/* ── Layout ── */
+.quiz-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Progress Bar ── */
+.progress-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  padding: 16px 0 12px;
+  border-bottom: 1px solid rgba(61, 64, 79, 0.06);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(61, 64, 79, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: rgba(61, 64, 79, 0.5);
+  margin-top: 6px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Screens ── */
+.screen {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 60px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.screen.active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.screen.slide-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* ── Welcome Screen ── */
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold-glow);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
+
+.welcome-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.welcome-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  color: rgba(61, 64, 79, 0.7);
+  line-height: 1.6;
+  margin-bottom: 36px;
+  max-width: 460px;
+}
+
+.trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dark);
+  font-weight: 500;
+  background: var(--white);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(61, 64, 79, 0.08);
+}
+
+.trust-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(197, 150, 58, 0.3);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: rgba(61, 64, 79, 0.5);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-top: 20px;
+  transition: color var(--transition);
+}
+
+.btn-back:hover {
+  color: var(--dark);
+}
+
+.btn-back svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Question Screens ── */
+.question-number {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.question-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.25;
+  margin-bottom: 32px;
+}
+
+/* ── Answer Cards ── */
+.answer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border: 2px solid rgba(61, 64, 79, 0.08);
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.answer-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.3s ease;
+  border-radius: 14px 0 0 14px;
+}
+
+.answer-card:hover {
+  border-color: rgba(197, 150, 58, 0.3);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.answer-card.selected {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(197, 150, 58, 0.04) 0%, rgba(197, 150, 58, 0.01) 100%);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.answer-card.selected::before {
+  width: 4px;
+}
+
+.answer-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--gold-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.answer-card.selected .answer-icon {
+  background: var(--gold);
+}
+
+.answer-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  transition: color var(--transition);
+}
+
+.answer-card.selected .answer-icon svg {
+  color: var(--white);
+}
+
+.answer-text {
+  flex: 1;
+}
+
+.answer-label {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.answer-sublabel {
+  font-size: 13px;
+  color: rgba(61, 64, 79, 0.5);
+  margin-top: 2px;
+}
+
+.answer-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(61, 64, 79, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.answer-card.selected .answer-check {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.answer-check svg {
+  width: 14px;
+  height: 14px;
+  color: var(--white);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition);
+}
+
+.answer-card.selected .answer-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Lead Capture Form ── */
+.form-screen {
+  padding-top: 20px;
+}
+
+.form-intro {
+  font-size: 15px;
+  color: rgba(61, 64, 79, 0.6);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: 0.3px;
+}
+
+.form-label .required {
+  color: var(--gold);
+  margin-left: 2px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(61, 64, 79, 0.1);
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--white);
+  transition: all var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.form-input::placeholder {
+  color: rgba(61, 64, 79, 0.3);
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-glow);
+}
+
+.form-input.error {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
+}
+
+.form-error {
+  font-size: 12px;
+  color: #e74c3c;
+  display: none;
+}
+
+.form-error.visible {
+  display: block;
+}
+
+.form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233d404f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.form-value-note {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(61, 64, 79, 0.5);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.form-submit-wrap {
+  margin-top: 12px;
+}
+
+.form-submit-wrap .btn-primary {
+  width: 100%;
+}
+
+/* ── Results Screen ── */
+.results-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px 28px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(197, 150, 58, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.results-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+.results-greeting {
+  font-family: 'Jost', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.results-based {
+  font-size: 14px;
+  color: rgba(61, 64, 79, 0.5);
+  margin-bottom: 28px;
+}
+
+.results-concern {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--gold-glow);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.results-concern-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.results-concern-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--white);
+}
+
+.results-concern-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.results-concern-text {
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.results-recommendation {
+  margin-bottom: 24px;
+}
+
+.results-rec-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.results-rec-text {
+  font-size: 14px;
+  color: rgba(61, 64, 79, 0.7);
+  line-height: 1.7;
+}
+
+.results-next-step {
+  background: linear-gradient(135deg, var(--dark) 0%, #2d2f3a 100%);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.results-next-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.results-next-text {
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.results-cta {
+  width: 100%;
+  padding: 18px 32px;
+  font-size: 17px;
+}
+
+.results-trust {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(61, 64, 79, 0.45);
+  font-style: italic;
+}
+
+/* ── Clinic Footer ── */
+.clinic-footer {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 12px;
+  color: rgba(61, 64, 79, 0.35);
+  border-top: 1px solid rgba(61, 64, 79, 0.06);
+  margin-top: auto;
+}
+
+.clinic-footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.answer-card {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.answer-card:nth-child(1) { animation-delay: 0.05s; }
+.answer-card:nth-child(2) { animation-delay: 0.1s; }
+.answer-card:nth-child(3) { animation-delay: 0.15s; }
+.answer-card:nth-child(4) { animation-delay: 0.2s; }
+.answer-card:nth-child(5) { animation-delay: 0.25s; }
+.answer-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(197, 150, 58, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(197, 150, 58, 0); }
+}
+
+.results-cta {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .quiz-container {
+    padding: 0 16px;
+  }
+
+  .welcome-title {
+    font-size: 28px;
+  }
+
+  .question-title {
+    font-size: 22px;
+  }
+
+  .answer-card {
+    padding: 15px 16px;
+  }
+
+  .answer-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .answer-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .results-card {
+    padding: 28px 20px;
+  }
+
+  .results-greeting {
+    font-size: 24px;
+  }
+
+  .trust-bar {
+    gap: 6px;
+  }
+
+  .trust-item {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <!-- Progress Bar -->
+  <div class="progress-wrapper" id="progressWrapper" style="display: none;">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel"></div>
+  </div>
+
+  <!-- ═══════ WELCOME SCREEN ═══════ -->
+  <div class="screen active" id="screen-welcome">
+    <div>
+      <div class="welcome-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v1m0 16v1m-8-9H3m18 0h-1m-2.636-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707"/><circle cx="12" cy="12" r="4"/></svg>
+        Facial Harmony
+      </div>
+      <h1 class="welcome-title">Your Personalised<br>Skin Analysis</h1>
+      <p class="welcome-subtitle">Take 2 minutes to tell us about your skin - we'll create a custom plan just for you.</p>
+
+      <div class="trust-bar">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          5.0 Google Rating
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          162 Reviews
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          Korean Skin Specialist
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="startQuiz()">
+        Start My Analysis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ Q1: PRIMARY CONCERN ═══════ -->
+  <div class="screen" id="screen-q1">
+    <div>
+      <div class="question-number">Question 1 of 5</div>
+      <h2 class="question-title">What troubles you most about your skin right now?</h2>
+      <div class="answer-grid" id="q1-answers">
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'lines')" data-value="lines">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/><path d="M3 12h1m16 0h1M5.6 5.6l.7.7m11.4 11.4l.7.7M12 3v1m0 16v1m-6.4 -2.6l.7-.7m11.4-11.4l.7-.7"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Fine lines and wrinkles</div>
+            <div class="answer-sublabel">I want to look refreshed</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'acne')" data-value="acne">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/><path d="M8 15c1.333 1 2.667 1.5 4 1.5s2.667-.5 4-1.5"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Acne or acne scarring</div>
+            <div class="answer-sublabel">I want clear, smooth skin</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'dull')" data-value="dull">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Dull, tired-looking skin</div>
+            <div class="answer-sublabel">I want that glass skin glow</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'volume')" data-value="volume">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Loss of volume or definition</div>
+            <div class="answer-sublabel">I want a more sculpted look</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'redness')" data-value="redness">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Redness or sensitivity</div>
+            <div class="answer-sublabel">I want calm, even skin</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(1, this, 'maintenance')" data-value="maintenance">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">General maintenance</div>
+            <div class="answer-sublabel">I want to stay ahead of aging</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+      </div>
+      <button class="btn-back" onclick="goBack(0)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ Q2: SKIN HISTORY ═══════ -->
+  <div class="screen" id="screen-q2">
+    <div>
+      <div class="question-number">Question 2 of 5</div>
+      <h2 class="question-title">Have you had professional skin treatments before?</h2>
+      <div class="answer-grid" id="q2-answers">
+
+        <div class="answer-card" onclick="selectAnswer(2, this, 'regular')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Yes, regularly</div>
+            <div class="answer-sublabel">I know what I like</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(2, this, 'sometimes')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">A few times, but it's been a while</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(2, this, 'never')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Never - this would be my first time</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(2, this, 'disappointed')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">I've tried things that didn't work</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+      </div>
+      <button class="btn-back" onclick="goBack(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ Q3: COMFORT LEVEL ═══════ -->
+  <div class="screen" id="screen-q3">
+    <div>
+      <div class="question-number">Question 3 of 5</div>
+      <h2 class="question-title">What matters most to you in a skin clinic?</h2>
+      <div class="answer-grid" id="q3-answers">
+
+        <div class="answer-card" onclick="selectAnswer(3, this, 'expertise')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Clinical expertise and safety above all</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(3, this, 'natural')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c-4.97 0-9-2.686-9-6v-.002C3 12.168 7.03 9 12 9s9 3.168 9 6.998V16c0 3.314-4.03 6-9 6z"/><path d="M12 9V2"/><path d="M8 5l4-3 4 3"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Natural-looking results - nothing overdone</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(3, this, 'warm')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">A warm, pressure-free experience</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(3, this, 'listens')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Someone who really listens and explains everything</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(3, this, 'all')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">All of the above</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+      </div>
+      <button class="btn-back" onclick="goBack(2)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ Q4: TIMELINE ═══════ -->
+  <div class="screen" id="screen-q4">
+    <div>
+      <div class="question-number">Question 4 of 5</div>
+      <h2 class="question-title">When are you hoping to see results?</h2>
+      <div class="answer-grid" id="q4-answers">
+
+        <div class="answer-card" onclick="selectAnswer(4, this, 'urgent')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">I have an event coming up</div>
+            <div class="answer-sublabel">Within 4 weeks</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(4, this, 'medium')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Over the next 2 - 3 months</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(4, this, 'longterm')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">I'm thinking long-term skin health</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(4, this, 'exploring')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">I'm just exploring options right now</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+      </div>
+      <button class="btn-back" onclick="goBack(3)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ Q5: BUDGET ═══════ -->
+  <div class="screen" id="screen-q5">
+    <div>
+      <div class="question-number">Question 5 of 5</div>
+      <h2 class="question-title">What investment feels comfortable for your skin journey?</h2>
+      <div class="answer-grid" id="q5-answers">
+
+        <div class="answer-card" onclick="selectAnswer(5, this, 'under200')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">Under $200 per session</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(5, this, '200to500')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">$200 - $500 per session</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(5, this, '500plus')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">$500+ for the right results</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <div class="answer-card" onclick="selectAnswer(5, this, 'discuss')">
+          <div class="answer-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="answer-text">
+            <div class="answer-label">I'd rather discuss this in person</div>
+          </div>
+          <div class="answer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+      </div>
+      <button class="btn-back" onclick="goBack(4)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ LEAD CAPTURE ═══════ -->
+  <div class="screen form-screen" id="screen-form">
+    <div>
+      <div class="question-number">Almost there</div>
+      <h2 class="question-title">Enter your details to see your personalised skin plan</h2>
+      <p class="form-intro">We'll prepare a custom recommendation based on your answers - and Shona will personally review your results.</p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="fname">First Name <span class="required">*</span></label>
+          <input type="text" class="form-input" id="fname" placeholder="Your first name" autocomplete="given-name" required>
+          <div class="form-error" id="fname-error">Please enter your first name</div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="email">Email <span class="required">*</span></label>
+          <input type="email" class="form-input" id="email" placeholder="you@example.com" autocomplete="email" required>
+          <div class="form-error" id="email-error">Please enter a valid email address</div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="phone">Phone <span class="required">*</span></label>
+          <input type="tel" class="form-input" id="phone" placeholder="04XX XXX XXX" autocomplete="tel" required>
+          <div class="form-error" id="phone-error">Please enter your phone number</div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="preferred-day">Preferred Day</label>
+          <select class="form-select" id="preferred-day">
+            <option value="">Select a day that works best</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+          </select>
+        </div>
+
+        <div class="form-submit-wrap">
+          <button class="btn-primary" onclick="submitForm()">
+            See My Results
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="form-value-note">Your complimentary skin consultation is valued at $150</div>
+      </div>
+
+      <button class="btn-back" onclick="goBack(5)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ RESULTS SCREEN ═══════ -->
+  <div class="screen" id="screen-results">
+    <div>
+      <div class="results-card">
+        <h2 class="results-greeting" id="results-greeting">Hi there, based on your answers...</h2>
+        <p class="results-based" id="results-based">Here's your personalised skin plan from Facial Harmony</p>
+
+        <div class="results-concern">
+          <div class="results-concern-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div>
+            <div class="results-concern-label">Your focus area</div>
+            <div class="results-concern-text" id="results-concern-text"></div>
+          </div>
+        </div>
+
+        <div class="results-recommendation">
+          <h3 class="results-rec-title">Our recommendation for you</h3>
+          <p class="results-rec-text" id="results-rec-text"></p>
+        </div>
+
+        <div class="results-next-step">
+          <div class="results-next-label">Your next step</div>
+          <p class="results-next-text">Book your complimentary skin analysis with Shona - a Korean skin specialist trusted by hundreds of clients across Melbourne</p>
+          <a href="#" class="btn-primary results-cta" onclick="handleBooking(event)">
+            Book My Free Consultation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <p class="results-trust">Shona has helped hundreds of clients just like you achieve their skin goals at her Box Hill clinic</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="clinic-footer">
+    Facial Harmony Skin & Dental - Korean skin specialist, Box Hill VIC 3128<br>
+    <a href="#">facialharmony.com.au</a>
+  </div>
+
+</div>
+
+<script>
+// ── State ──
+const answers = {};
+const totalQuestions = 5;
+const totalSteps = 7; // welcome + 5 questions + form + results
+let currentStep = 0;
+
+const screenOrder = [
+  'screen-welcome',
+  'screen-q1',
+  'screen-q2',
+  'screen-q3',
+  'screen-q4',
+  'screen-q5',
+  'screen-form',
+  'screen-results'
+];
+
+// ── Personalised Results Data ──
+const resultsData = {
+  lines: {
+    concern: 'Fine lines and wrinkles - you want to look refreshed and naturally youthful',
+    recommendation: 'Shona specialises in restoring a refreshed, well-rested look using advanced Korean skin science techniques. Her approach focuses on stimulating your skin\'s own collagen production for results that look completely natural - never frozen or overdone. Many of her clients in Box Hill tell her they get asked if they\'ve just come back from holiday.'
+  },
+  acne: {
+    concern: 'Acne or acne scarring - you want clear, smooth skin you feel confident in',
+    recommendation: 'Clear skin changes everything - and Shona\'s Korean skin science approach goes deeper than surface-level fixes. She\'ll analyse your skin\'s unique behaviour and create a targeted plan to calm active breakouts, smooth scarring, and rebuild your skin\'s natural barrier. Her clients often see visible improvement within the first few sessions.'
+  },
+  dull: {
+    concern: 'Dull, tired-looking skin - you want that glass skin glow',
+    recommendation: 'The "glass skin" look isn\'t just a trend - it\'s the gold standard of Korean skincare, and it\'s Shona\'s specialty. As a Rejuran specialist, she uses advanced hydration and skin-renewal techniques that transform tired, lacklustre skin into something luminous. Her Melbourne clients are consistently amazed at how quickly their skin starts to reflect light differently.'
+  },
+  volume: {
+    concern: 'Loss of volume or definition - you want a more sculpted, lifted look',
+    recommendation: 'Restoring natural volume and definition is an art - and Shona\'s Korean aesthetic training gives her a refined eye for facial balance. Rather than a one-size-fits-all approach, she\'ll map your unique facial structure and recommend the most effective path to a naturally sculpted result. Her clients love that friends notice they look "amazing" without being able to pinpoint what changed.'
+  },
+  redness: {
+    concern: 'Redness and sensitivity - you want calm, even-toned skin',
+    recommendation: 'Sensitive skin needs a specialist who truly understands skin barrier health - and that\'s exactly Shona\'s expertise. Using gentle Korean skin science protocols, she\'ll calm inflammation, strengthen your skin\'s natural defences, and even out your tone without any harsh approaches. Her skin clinic in Box Hill is known for helping even the most reactive skin types find lasting comfort.'
+  },
+  maintenance: {
+    concern: 'Proactive skin maintenance - you want to stay ahead of aging',
+    recommendation: 'Prevention is the smartest investment you can make in your skin - and Shona\'s Korean skin science philosophy is built exactly around this principle. She\'ll create a personalised maintenance plan that keeps your skin performing at its peak, using advanced techniques like Rejuran to support ongoing collagen health. Think of it as a fitness plan for your skin - consistent, strategic, and tailored to you.'
+  }
+};
+
+// ── Navigation ──
+function startQuiz() {
+  navigateTo(1);
+}
+
+function navigateTo(stepIndex) {
+  const currentScreen = document.querySelector('.screen.active');
+  if (currentScreen) {
+    currentScreen.classList.add('slide-out');
+    setTimeout(() => {
+      currentScreen.classList.remove('active', 'slide-out');
+
+      const nextScreen = document.getElementById(screenOrder[stepIndex]);
+      nextScreen.classList.add('active');
+
+      // Re-trigger card animations
+      const cards = nextScreen.querySelectorAll('.answer-card');
+      cards.forEach(card => {
+        card.style.animation = 'none';
+        card.offsetHeight; // force reflow
+        card.style.animation = '';
+      });
+
+      currentStep = stepIndex;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 250);
+  }
+}
+
+function goBack(toStep) {
+  navigateTo(toStep);
+}
+
+function updateProgress() {
+  const wrapper = document.getElementById('progressWrapper');
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+
+  if (currentStep === 0) {
+    wrapper.style.display = 'none';
+    return;
+  }
+
+  wrapper.style.display = 'block';
+
+  if (currentStep <= 5) {
+    const pct = (currentStep / totalQuestions) * 100;
+    fill.style.width = pct + '%';
+    label.textContent = 'Question ' + currentStep + ' of ' + totalQuestions;
+  } else if (currentStep === 6) {
+    fill.style.width = '100%';
+    label.textContent = 'Final step';
+  } else {
+    fill.style.width = '100%';
+    label.textContent = 'Your results';
+  }
+}
+
+// ── Answer Selection ──
+function selectAnswer(questionNum, card, value) {
+  // Deselect all in this question
+  const grid = card.closest('.answer-grid');
+  grid.querySelectorAll('.answer-card').forEach(c => c.classList.remove('selected'));
+
+  // Select this one
+  card.classList.add('selected');
+  answers['q' + questionNum] = value;
+
+  // Auto-advance after a short delay
+  setTimeout(() => {
+    if (questionNum < 5) {
+      navigateTo(questionNum + 1);
+    } else {
+      navigateTo(6); // form
+    }
+  }, 400);
+}
+
+// ── Form Validation & Submission ──
+function submitForm() {
+  const fname = document.getElementById('fname');
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  let valid = true;
+
+  // Reset errors
+  [fname, email, phone].forEach(el => {
+    el.classList.remove('error');
+    document.getElementById(el.id + '-error').classList.remove('visible');
+  });
+
+  if (!fname.value.trim()) {
+    fname.classList.add('error');
+    document.getElementById('fname-error').classList.add('visible');
+    valid = false;
+  }
+
+  if (!email.value.trim() || !email.value.includes('@') || !email.value.includes('.')) {
+    email.classList.add('error');
+    document.getElementById('email-error').classList.add('visible');
+    valid = false;
+  }
+
+  if (!phone.value.trim() || phone.value.replace(/\D/g, '').length < 8) {
+    phone.classList.add('error');
+    document.getElementById('phone-error').classList.add('visible');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Store lead data
+  const leadData = {
+    name: fname.value.trim(),
+    email: email.value.trim(),
+    phone: phone.value.trim(),
+    preferredDay: document.getElementById('preferred-day').value,
+    answers: { ...answers },
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('Lead captured:', leadData);
+
+  // Populate results
+  showResults(leadData);
+}
+
+function showResults(leadData) {
+  const concern = answers.q1 || 'maintenance';
+  const data = resultsData[concern];
+  const name = leadData.name;
+
+  document.getElementById('results-greeting').textContent = 'Hi ' + name + ', based on your answers...';
+  document.getElementById('results-concern-text').textContent = data.concern;
+  document.getElementById('results-rec-text').textContent = data.recommendation;
+
+  navigateTo(7);
+}
+
+function handleBooking(e) {
+  e.preventDefault();
+  // In production, this would link to the clinic's booking system
+  alert('In the live version, this button connects directly to your online booking system - so leads book while they are most engaged.');
+}
+
+// ── Init ──
+updateProgress();
+</script>
+
+</body>
+</html>
